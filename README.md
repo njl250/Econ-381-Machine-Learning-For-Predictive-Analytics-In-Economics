@@ -16,6 +16,16 @@ Four applied data science projects from ECON 381 at Case Western Reserve Univers
 - **Flights:** Tuned XGBoost brings test MAE down from **$147 to $40** (R² = 0.905).
 - **Housing:** The naive slope of $944 per year falls to **$234 per year** under double machine learning. Most of the apparent age premium is really location.
 
+## How I used AI
+
+These projects were built with an AI coding assistant, using a workflow of **intention → prompt → code → verify**. I made the modeling decisions: how to treat each kind of missing data, how to split the data, which model to keep, and which estimate to trust. I then verified the AI's output at every step. Examples:
+
+- **Project 1:** I checked every cleaning step against row counts and date ranges, such as confirming that exactly 54 out-of-season rows were dropped.
+- **Project 2:** I caught code that was evaluating performance on the training set instead of the validation set.
+- **Project 4:** I caught the AI fitting imputation and scaling on the full dataset before cross-fitting, which would have leaked data. I moved those steps inside each fold.
+
+Each notebook ends with a **Project Journey** that covers my planning, my verification steps, and what I learned.
+
 ## Running the notebooks
 
 Each notebook loads its data directly from the course's public GitHub data repository, so no local data files are needed.
